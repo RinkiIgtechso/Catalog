@@ -1,0 +1,181 @@
+{
+  "catalog_endpoints": {
+    "description": "Endpoints necesarios para el módulo de catálogos",
+    "base_url": "/api/catalogs",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/catalogs",
+        "description": "Obtener todos los catálogos",
+        "query_params": {
+          "type": "string (opcional) - Filtrar por tipo de catálogo",
+          "status": "string (opcional) - Filtrar por estado",
+          "page": "number (opcional) - Página para paginación",
+          "limit": "number (opcional) - Límite de resultados"
+        },
+        "response": {
+          "catalogs": "Catalog[]",
+          "total": "number",
+          "page": "number",
+          "totalPages": "number"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/:id",
+        "description": "Obtener un catálogo específico",
+        "response": "Catalog"
+      },
+      {
+        "method": "POST",
+        "path": "/api/catalogs",
+        "description": "Crear nuevo catálogo",
+        "body": {
+          "name": "string",
+          "type": "CatalogType",
+          "description": "string"
+        },
+        "response": "Catalog"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/catalogs/:id",
+        "description": "Actualizar catálogo",
+        "body": {
+          "name": "string (opcional)",
+          "description": "string (opcional)",
+          "status": "string (opcional)"
+        },
+        "response": "Catalog"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/catalogs/:id",
+        "description": "Eliminar catálogo",
+        "response": {
+          "success": "boolean",
+          "message": "string"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/:id/records",
+        "description": "Obtener registros de un catálogo",
+        "query_params": {
+          "search": "string (opcional) - Búsqueda en registros",
+          "page": "number (opcional)",
+          "limit": "number (opcional)"
+        },
+        "response": {
+          "records": "CatalogRecord[]",
+          "total": "number"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/catalogs/:id/records",
+        "description": "Crear nuevo registro en catálogo",
+        "body": "Varía según tipo de catálogo - ver catalog.types.ts",
+        "response": "CatalogRecord"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/catalogs/:id/records/:recordId",
+        "description": "Actualizar registro de catálogo",
+        "body": "Campos específicos del tipo de catálogo",
+        "response": "CatalogRecord"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/catalogs/:id/records/:recordId",
+        "description": "Eliminar registro de catálogo",
+        "response": {
+          "success": "boolean"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/stats",
+        "description": "Obtener estadísticas de catálogos",
+        "response": {
+          "total": "number",
+          "active": "number",
+          "noRecentReport": "number",
+          "activeAlerts": "number"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/alerts",
+        "description": "Obtener alertas activas",
+        "response": "Alert[]"
+      },
+      {
+        "method": "POST",
+        "path": "/api/catalogs/:id/sync",
+        "description": "Sincronizar catálogo específico",
+        "response": {
+          "success": "boolean",
+          "lastSync": "string (ISO date)",
+          "recordsUpdated": "number"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/catalogs/sync-all",
+        "description": "Sincronizar todos los catálogos",
+        "response": {
+          "success": "boolean",
+          "catalogsSynced": "number",
+          "totalRecordsUpdated": "number"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/:id/dependencies",
+        "description": "Obtener dependencias del catálogo",
+        "response": {
+          "dependencies": "Array<{catalogId: string, catalogName: string, relationship: string}>"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/catalogs/:id/export",
+        "description": "Exportar catálogo a CSV",
+        "query_params": {
+          "format": "csv | xlsx"
+        },
+        "response": "Archivo descargable"
+      }
+    ]
+  },
+  "authentication": {
+    "type": "Bearer Token o Session Cookie",
+    "headers": {
+      "Authorization": "Bearer {token}"
+    }
+  },
+  "error_responses": {
+    "400": {
+      "error": "string",
+      "message": "string",
+      "details": "object (opcional)"
+    },
+    "401": {
+      "error": "Unauthorized",
+      "message": "Token inválido o sesión expirada"
+    },
+    "403": {
+      "error": "Forbidden",
+      "message": "No tiene permisos para esta operación"
+    },
+    "404": {
+      "error": "Not Found",
+      "message": "Catálogo o registro no encontrado"
+    },
+    "500": {
+      "error": "Internal Server Error",
+      "message": "Error del servidor"
+    }
+  }
+}
